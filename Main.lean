@@ -1,5 +1,5 @@
 /-
-Monte Carlo check of the write-up's §6 numbers, run entirely in Lean with FloatLib arithmetic.
+Monte Carlo check of the write-up's §2.3 numbers, run entirely in Lean with FloatLib arithmetic.
 
 `lake exe emdemo [paths] [seed]`. For each path it draws `Z₁, …, Z_N`, runs EM in binary16
 and binary32, and compares `X̃_N` with exact EM `X̂_N` computed in ℚ, so the
@@ -10,7 +10,7 @@ import EMRounding.Sampling
 
 open FloatLib.Floats EMRounding EMRounding.Sampling
 
-/-! Parameters of §6: all dyadic, so exact in every format. -/
+/-! Parameters of §2.3: all dyadic, so exact in every format. -/
 def x0Q : Rat := 3 / 2
 def μQ : Rat := 1 / 8
 def σQ : Rat := 1 / 8
@@ -60,4 +60,4 @@ def main (args : List String) : IO Unit := do
   IO.println "X~_N - X^_N = sum of e_n:"
   report "binary16" h16
   report "binary32" s32
-  IO.println "Predicted (write-up §6): mean 0, sd 0.0090."
+  IO.println "Predicted (write-up §2.3): mean 0, sd 0.0090."
